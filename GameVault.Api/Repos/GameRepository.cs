@@ -7,6 +7,7 @@ namespace GameVault.Api.Repos;
 public class GameRepository : IGameRepository
 {
     private readonly AppDbContext _context;
+
     public GameRepository(AppDbContext context)
     {
         _context = context;
@@ -31,6 +32,7 @@ public class GameRepository : IGameRepository
     {
         return _context.VideoGames
             .Include(g => g.GameStudio)
+            .Include(g => g.Reviews)
             .FirstOrDefault(g => g.Id == id);
     }
 

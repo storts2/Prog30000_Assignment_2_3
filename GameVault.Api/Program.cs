@@ -71,6 +71,8 @@ public class Program
         });
 
         builder.Services.AddScoped<IStudioRepository, StudioRepository>();
+        builder.Services.AddScoped<IGameRepository, GameRepository>();
+        builder.Services.AddScoped<IReviewRepository, ReviewRepository>();
 
         var app = builder.Build();
 

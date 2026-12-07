@@ -1,6 +1,7 @@
 ﻿using GameVault.Api.Models;
 using GameVault.Api.Repos;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GameVault.Api.Controllers;
@@ -32,29 +33,49 @@ public class GamesController : Controller
 
     [Authorize]
     [HttpGet("{id}")]
-    public VideoGame GetVideoGameById(int id)
+    public ActionResult<VideoGame> GetVideoGameById(int id)
     {
-        return _gameRepo.GetVideoGameById(id);
+        VideoGame videoGame = _gameRepo.GetVideoGameById(id);
+
+        if (videoGame == null) 
+        {
+            return NotFound();
+        }
+
+        return videoGame;
     }
 
     [Authorize(Roles = "Admin")]
     [HttpPost]
-    public VideoGame CreateVideoGame(VideoGame videoGame)
+    public ActionResult<VideoGame> CreateVideoGame(VideoGame videoGame)
     {
-        return _gameRepo.CreateVideoGame(videoGame);
+        VideoGame createdGame = _gameRepo.CreateVideoGame(videoGame);
+
+        return CreatedAtAction(
+           nameof(GetVideoGameById),
+           new { id = createdGame.Id },
+           createdGame
+       );
     }
 
     [Authorize(Roles = "Admin")]
     [HttpPut("{id}")]
-    public VideoGame UpdateVideoGame(int id, VideoGame videoGame)
+    public ActionResult<VideoGame> UpdateVideoGame(int id, VideoGame videoGame)
     {
-        return _gameRepo.UpdateVideoGame(id, videoGame);
+        return Ok(_gameRepo.UpdateVideoGame(id, videoGame));
     }
 
     [Authorize(Roles = "Admin")]
     [HttpDelete("{id}")]
-    public bool DeleteVideoGame(int id)
+    public ActionResult DeleteVideoGame(int id)
     {
-        return _gameRepo.DeleteVideoGame(id);
+        bool status = _gameRepo.DeleteVideoGame(id);
+
+        if (status)
+        {
+            return NoContent();
+        }
+
+        return NotFound();
     }
 }
