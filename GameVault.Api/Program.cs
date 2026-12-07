@@ -1,6 +1,7 @@
 using System.Text;
 using GameVault.Api.Data;
 using GameVault.Api.Models;
+using GameVault.Api.Repos;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -68,6 +69,8 @@ public class Program
                 SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]))
             };
         });
+
+        builder.Services.AddScoped<IStudioRepository, StudioRepository>();
 
         var app = builder.Build();
 
