@@ -1,5 +1,6 @@
-using Microsoft.EntityFrameworkCore;
 using GameVault.Api.Models;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 
 namespace GameVault.Api.Data
 {
