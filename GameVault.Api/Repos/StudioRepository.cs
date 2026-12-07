@@ -38,7 +38,7 @@ public class StudioRepository : IStudioRepository
     {
         gameStudio.Id = id;
 
-        _context.Update(gameStudio);
+        _context.GameStudios.Update(gameStudio);
         _context.SaveChanges();
 
         return gameStudio;

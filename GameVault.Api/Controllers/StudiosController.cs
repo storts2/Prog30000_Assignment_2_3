@@ -17,35 +17,35 @@ public class StudiosController : Controller
     }
 
     [Authorize]
-    [HttpGet("studios")]
+    [HttpGet]
     public IEnumerable<GameStudio> GetAllStudios()
     {
         return _studioRepo.GetAllStudios();
     }
 
     [Authorize]
-    [HttpGet("studios/{id}")]
+    [HttpGet("{id}")]
     public GameStudio GetStudioById(int id)
     {
         return _studioRepo.GetStudioById(id);
     }
 
     [Authorize(Roles = "Admin")]
-    [HttpPost("studios")]
+    [HttpPost]
     public GameStudio CreateGameStudio(GameStudio gameStudio)
     {
         return _studioRepo.CreateGameStudio(gameStudio);
     }
 
     [Authorize(Roles = "Admin")]
-    [HttpPut("studios/{id}")]
+    [HttpPut("{id}")]
     public GameStudio UpdateGameStudio(int id, GameStudio gameStudio) 
     { 
         return _studioRepo.UpdateGameStudio(id, gameStudio);
     }
 
     [Authorize(Roles = "Admin")]
-    [HttpDelete("studios/{id}")]
+    [HttpDelete("{id}")]
     public bool DeleteGameStudio(int id)
     {
         return _studioRepo.DeleteGameStudio(id);
