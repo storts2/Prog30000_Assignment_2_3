@@ -17,4 +17,6 @@ public class VideoGameDto
     public string Genre { get; set; }
     public int ReleaseYear { get; set; }
     public decimal Price { get; set; }
+
+    public GameStudioDto GameStudio { get; set; }
 }

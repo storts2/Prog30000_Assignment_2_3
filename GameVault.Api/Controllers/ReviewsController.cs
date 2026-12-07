@@ -1,4 +1,5 @@
-﻿using GameVault.Api.Models;
+﻿using GameVault.Api.DTOs;
+using GameVault.Api.Models;
 using GameVault.Api.Repos;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -18,9 +19,20 @@ public class ReviewsController : Controller
 
     [Authorize]
     [HttpGet("game/{id}")]
-    public IEnumerable<GameReview> GetGameReviewsByVideoGameId(int id)
+    public IEnumerable<GameReviewDto> GetGameReviewsByVideoGameId(int id)
     {
-        return _reviewRepo.GetGameReviewsByVideoGameId(id);
+        IEnumerable<GameReview> reviews = _reviewRepo.GetGameReviewsByVideoGameId(id);
+
+        IEnumerable<GameReviewDto> reviewDtos = reviews.Select(review => new GameReviewDto
+        {
+            Id = review.Id,
+            ReviewerName = review.ReviewerName,
+            Rating = review.Rating,
+            Comment = review.Comment,
+            CreatedAt = review.CreatedAt
+        });
+
+        return reviewDtos;
     }
 
     [Authorize]
