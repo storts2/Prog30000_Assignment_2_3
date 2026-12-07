@@ -1,0 +1,55 @@
+﻿using GameVault.WebClient.Models.Auth;
+using System.Net.Http.Headers;
+using System.Text;
+using System.Text.Json;
+
+namespace GameVault.WebClient.Services;
+
+public class GameVaultApiService
+{
+    private readonly IHttpClientFactory _httpClientFactory;
+    private readonly IHttpContextAccessor _httpContextAccessor;
+    private readonly JsonSerializerOptions _jsonOptions = new() { PropertyNameCaseInsensitive = true };
+
+    public GameVaultApiService(IHttpClientFactory httpClientFactory, IHttpContextAccessor httpContextAccessor)
+    {
+        _httpClientFactory = httpClientFactory;
+        _httpContextAccessor = httpContextAccessor;
+    }
+
+    private HttpClient CreateAuthorizedClient()
+    {
+        var client = _httpClientFactory.CreateClient("GameVaultApi");
+
+        var token = _httpContextAccessor.HttpContext?.Session.GetString("JWToken");
+
+        if (token != null)
+        {
+            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+        }
+
+        return client;
+    }
+
+    // Auth
+    public async Task<TokenResponseViewModel> LoginAsync(LoginViewModel model)
+    {
+        var client = _httpClientFactory.CreateClient("GameVaultApi");
+        var content = new StringContent(JsonSerializer.Serialize(model), Encoding.UTF8, "application/json");
+        var response = await client.PostAsync("api/auth/login", content);
+
+        if (!response.IsSuccessStatusCode) return null;
+
+        var json = await response.Content.ReadAsStringAsync();
+        return JsonSerializer.Deserialize<TokenResponseViewModel>(json, _jsonOptions);
+    }
+
+    public async Task<bool> RegisterAsync(RegisterViewModel model)
+    {
+        var client = _httpClientFactory.CreateClient("GameVaultApi");
+        var content = new StringContent(JsonSerializer.Serialize(model), Encoding.UTF8, "application/json");
+        var response = await client.PostAsync("api/auth/register", content);
+
+        return response.IsSuccessStatusCode;
+    }
+}

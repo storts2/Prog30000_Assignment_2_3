@@ -1,3 +1,5 @@
+using GameVault.WebClient.Services;
+
 namespace GameVault.WebClient;
 
 public class Program
@@ -9,6 +11,17 @@ public class Program
         // Add services to the container.
         builder.Services.AddControllersWithViews();
 
+        builder.Services.AddHttpContextAccessor();
+        builder.Services.AddDistributedMemoryCache();
+        builder.Services.AddSession();
+
+        builder.Services.AddScoped<GameVaultApiService>();
+
+        builder.Services.AddHttpClient("GameVaultApi", client =>
+        {
+            client.BaseAddress = new Uri(builder.Configuration["ApiSettings:BaseUrl"]);
+        });
+
         var app = builder.Build();
 
         // Configure the HTTP request pipeline.
@@ -16,7 +29,10 @@ public class Program
         {
             app.UseExceptionHandler("/Home/Error");
         }
+        app.UseStaticFiles();
         app.UseRouting();
+
+        app.UseSession();
 
         app.UseAuthorization();
 
