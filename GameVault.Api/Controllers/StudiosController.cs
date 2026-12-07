@@ -1,4 +1,5 @@
-﻿using GameVault.Api.Models;
+﻿using GameVault.Api.DTOs;
+using GameVault.Api.Models;
 using GameVault.Api.Repos;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -25,7 +26,7 @@ public class StudiosController : Controller
 
     [Authorize]
     [HttpGet("{id}")]
-    public ActionResult<GameStudio> GetStudioById(int id)
+    public ActionResult<StudioDto> GetStudioById(int id)
     {
         GameStudio gameStudio = _studioRepo.GetStudioById(id);
 
@@ -34,7 +35,22 @@ public class StudiosController : Controller
             return NotFound();
         }
 
-        return gameStudio;
+        StudioDto studioDto = new StudioDto();
+
+        studioDto.Id = gameStudio.Id;
+        studioDto.Name = gameStudio.Name;
+        studioDto.Country = gameStudio.Country;
+        studioDto.FoundedYear = gameStudio.FoundedYear;
+        studioDto.Games = gameStudio.Games.Select(game => new VideoGameDto
+        {
+            Id = game.Id,
+            Title = game.Title,
+            Genre = game.Genre,
+            ReleaseYear = game.ReleaseYear,
+            Price = game.Price
+        }).ToList();
+
+        return studioDto;
     }
 
     [Authorize(Roles = "Admin")]
