@@ -25,8 +25,8 @@ public class VideoGame
     // EF Core auto picks this up as a foreign key
     public int GameStudioId { get; set; }
 
-    public GameStudio GameStudio { get; set; }
+    public GameStudio? GameStudio { get; set; }
 
     [JsonIgnore]
-    public ICollection<GameReview> Reviews { get; set; }
+    public ICollection<GameReview> Reviews { get; set; } = new List<GameReview>();
 }

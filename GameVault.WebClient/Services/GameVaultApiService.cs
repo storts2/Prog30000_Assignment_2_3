@@ -70,4 +70,12 @@ public class GameVaultApiService
 
         return (false, items);
     }
+
+    public async Task<bool> DeleteGameById(int id)
+    {
+        HttpClient client = CreateAuthorizedClient();
+        var response = await client.DeleteAsync($"api/games/{id}");
+
+        return response.IsSuccessStatusCode;
+    }
 }

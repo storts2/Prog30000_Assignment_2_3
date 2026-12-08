@@ -25,4 +25,18 @@ public class GamesController : Controller
 
         return View(games);
     }
+
+    public async Task<IActionResult> Delete(int id)
+    {
+        bool goodStatus = await _apiService.DeleteGameById(id);
+
+        if (goodStatus)
+        {
+            TempData["Success"] = "Successfully deleted video game";
+            return RedirectToAction("Index");
+        }
+
+        TempData["Error"] = "Could not delete video game, please make sure you are signed in as an Admin";
+        return RedirectToAction("Index");
+    }
 }
