@@ -1,6 +1,9 @@
 ﻿using GameVault.WebClient.Models.Games;
+using GameVault.WebClient.Models.Studios;
 using GameVault.WebClient.Services;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using System.Security.Cryptography.X509Certificates;
 
 namespace GameVault.WebClient.Controllers;
 
@@ -31,6 +34,52 @@ public class GamesController : Controller
         VideoGameDetailsViewModel videoGame = await _apiService.GetVideoGameDetails(id);
 
         return View(videoGame);
+    }
+
+    public async Task<IActionResult> Update(int id)
+    {
+        if (HttpContext.Session.GetString("UserRole") != "Admin")
+        {
+            TempData["Error"] = "Can not update video games, please make sure you are signed in as an Admin";
+            return RedirectToAction("Index");
+        }
+
+        VideoGameDetailsViewModel videoGame = await _apiService.GetVideoGameDetails(id);
+        List<StudioViewModel> studios = await _apiService.GetAllStudios();
+
+        VideoGameFormViewModel videoGameFormModel = new VideoGameFormViewModel();
+
+        videoGameFormModel.Id = videoGame.Id;
+        videoGameFormModel.Title = videoGame.Title;
+        videoGameFormModel.Genre = videoGame.Genre;
+        videoGameFormModel.ReleaseYear = videoGame.ReleaseYear;
+        videoGameFormModel.Price = videoGame.Price;
+        videoGameFormModel.GameStudioId = videoGame.GameStudio.Id;
+        videoGameFormModel.Studios = studios;
+
+        return View(videoGameFormModel);
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> Edit (VideoGameFormViewModel model)
+    {
+        if (!ModelState.IsValid)
+        {
+            model.Studios = await _apiService.GetAllStudios();
+            return View("Update", model);
+        }
+
+        bool success = await _apiService.UpdateGame(model.Id, model);
+
+        if (!success)
+        {
+            TempData["Error"] = "Could not update video game.";
+            model.Studios = await _apiService.GetAllStudios();
+            return View(model);
+        }
+
+        TempData["Success"] = "Successfully updated video game!";
+        return RedirectToAction("Index");
     }
 
     public async Task<IActionResult> Delete(int id)

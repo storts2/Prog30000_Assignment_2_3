@@ -1,5 +1,6 @@
 ﻿using GameVault.WebClient.Models.Auth;
 using GameVault.WebClient.Models.Games;
+using GameVault.WebClient.Models.Studios;
 using System.Net;
 using System.Net.Http.Headers;
 using System.Text;
@@ -55,6 +56,7 @@ public class GameVaultApiService
         return response.IsSuccessStatusCode;
     }
 
+    // Games
     public async Task<(bool isUnauthorized, List<VideoGameViewModel>)> GetAllGames()
     {
         HttpClient client = CreateAuthorizedClient();
@@ -86,6 +88,33 @@ public class GameVaultApiService
     {
         HttpClient client = CreateAuthorizedClient();
         var response = await client.DeleteAsync($"api/games/{id}");
+
+        return response.IsSuccessStatusCode;
+    }
+
+    // Studios
+    public async Task<List<StudioViewModel>> GetAllStudios()
+    {
+        HttpClient client = CreateAuthorizedClient();
+        var response = await client.GetAsync($"api/studios");
+
+        string json = await response.Content.ReadAsStringAsync();
+        List<StudioViewModel> studios = JsonSerializer.Deserialize<List<StudioViewModel>>(json, _jsonOptions) ?? new List<StudioViewModel>();
+
+        return studios;
+    }
+
+    public async Task<bool> UpdateGame(int id, VideoGameFormViewModel model)
+    {
+        HttpClient client = CreateAuthorizedClient();
+
+        StringContent content = new StringContent(
+            JsonSerializer.Serialize(model),
+            Encoding.UTF8,
+            "application/json"
+        );
+
+        var response = await client.PutAsync($"api/games/{id}", content);
 
         return response.IsSuccessStatusCode;
     }

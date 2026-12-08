@@ -24,5 +24,5 @@ public class VideoGameFormViewModel
     [Required]
     public int GameStudioId { get; set; }
 
-    public List<StudioViewModel> Studios { get; set; }
+    public List<StudioViewModel>? Studios { get; set; }
 }
