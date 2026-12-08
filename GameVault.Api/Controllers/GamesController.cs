@@ -12,10 +12,13 @@ namespace GameVault.Api.Controllers;
 public class GamesController : Controller
 {
     private readonly IGameRepository _gameRepo;
+    private readonly IStudioRepository _studioRepo;
 
-    public GamesController(IGameRepository gameRepo)
+    public GamesController(IGameRepository gameRepo,
+        IStudioRepository studioRepo)
     {
         _gameRepo = gameRepo;
+        _studioRepo = studioRepo;
     }
 
     [Authorize]
