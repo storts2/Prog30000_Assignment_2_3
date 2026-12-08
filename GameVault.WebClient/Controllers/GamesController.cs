@@ -29,6 +29,31 @@ public class GamesController : Controller
         return View(games);
     }
 
+    public async Task<IActionResult> Genre(string genre)
+    {
+        if (string.IsNullOrWhiteSpace(genre))
+        {
+            TempData["Error"] = "Please enter a genre to search.";
+            return RedirectToAction("Index");
+        }
+
+        var (isUnauthorized, games) = await _apiService.GetAllGamesByGenre(genre);
+
+        if (isUnauthorized)
+        {
+            TempData["Error"] = "Please log in before navigating to the Video Games Page";
+            return RedirectToAction("Login", "Auth");
+        }
+
+        if (games.Count == 0)
+        {
+            TempData["Error"] = "No games belong to that genre";
+            return RedirectToAction("Index");
+        }
+
+        return View("Index", games);
+    }
+
     public async Task<IActionResult> Details(int id)
     {
         VideoGameDetailsViewModel videoGame = await _apiService.GetVideoGameDetails(id);

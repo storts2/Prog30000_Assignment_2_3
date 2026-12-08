@@ -73,6 +73,22 @@ public class GameVaultApiService
         return (false, items);
     }
 
+    public async Task<(bool isUnauthorized, List<VideoGameViewModel>)> GetAllGamesByGenre(string genre)
+    {
+        HttpClient client = CreateAuthorizedClient();
+        var response = await client.GetAsync($"api/games/genre/{genre}");
+
+        if (response.StatusCode == HttpStatusCode.Unauthorized)
+        {
+            return (true, new List<VideoGameViewModel>());
+        }
+
+        string json = await response.Content.ReadAsStringAsync();
+        List<VideoGameViewModel> items = JsonSerializer.Deserialize<List<VideoGameViewModel>>(json, _jsonOptions) ?? new List<VideoGameViewModel>();
+
+        return (false, items);
+    }
+
     public async Task<VideoGameDetailsViewModel> GetVideoGameDetails(int id)
     {
         HttpClient client = CreateAuthorizedClient();
