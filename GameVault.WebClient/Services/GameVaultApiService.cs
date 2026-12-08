@@ -1,4 +1,6 @@
 ﻿using GameVault.WebClient.Models.Auth;
+using GameVault.WebClient.Models.Games;
+using System.Net;
 using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
@@ -51,5 +53,21 @@ public class GameVaultApiService
         var response = await client.PostAsync("api/auth/register", content);
 
         return response.IsSuccessStatusCode;
+    }
+
+    public async Task<(bool isUnauthorized, List<VideoGameViewModel>)> GetAllGames()
+    {
+        HttpClient client = CreateAuthorizedClient();
+        var response = await client.GetAsync("api/games");
+
+        if (response.StatusCode == HttpStatusCode.Unauthorized)
+        {
+            return (true, new List<VideoGameViewModel>());
+        }
+
+        string json = await response.Content.ReadAsStringAsync();
+        List<VideoGameViewModel> items = JsonSerializer.Deserialize<List<VideoGameViewModel>>(json, _jsonOptions) ?? new List<VideoGameViewModel>();
+
+        return (false, items);
     }
 }

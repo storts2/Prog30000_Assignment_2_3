@@ -1,0 +1,28 @@
+﻿using GameVault.WebClient.Models.Games;
+using GameVault.WebClient.Services;
+using Microsoft.AspNetCore.Mvc;
+
+namespace GameVault.WebClient.Controllers;
+
+public class GamesController : Controller
+{
+    private readonly GameVaultApiService _apiService;
+
+    public GamesController(GameVaultApiService apiService)
+    {
+        _apiService = apiService;
+    }
+
+    public async Task<IActionResult> Index()
+    {
+        var (isUnauthorized, games) = await _apiService.GetAllGames();
+
+        if (isUnauthorized)
+        {
+            TempData["Error"] = "Please log in before navigating to the Video Games Page";
+            return RedirectToAction("Login", "Auth");
+        }
+
+        return View(games);
+    }
+}
