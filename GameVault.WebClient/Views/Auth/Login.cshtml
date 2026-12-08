@@ -4,9 +4,15 @@
     <div class="col-md-5">
         <div class="card shadow-sm">
             <div class="card-header bg-dark text-white">
-                <h4 class="mb-0">Sign In to PC Inventory</h4>
+                <h4 class="mb-0">Sign In to Game Vault</h4>
             </div>
             <div class="card-body">
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success">
+                        @TempData["Success"]
+                    </div>
+                }
                 <div asp-validation-summary="All" class="text-danger"></div>
                 <form asp-action="Login" method="post">
                     <div class="mb-3">

@@ -16,6 +16,9 @@ public class AuthController : Controller
     [HttpGet]
     public IActionResult Login() => View();
 
+    [HttpGet]
+    public IActionResult Register() => View();
+
     [HttpPost]
     public async Task<IActionResult> Login(LoginViewModel model)
     {
@@ -35,10 +38,12 @@ public class AuthController : Controller
         return RedirectToAction("Index", "Home");
     }
 
+    [HttpPost]
     public async Task<IActionResult> Register(RegisterViewModel model)
     {
         if (!ModelState.IsValid) 
         {
+            TempData["Error"] = "Register failed, Please try again.";
             return View(model);
         } 
 
@@ -46,9 +51,11 @@ public class AuthController : Controller
 
         if (!response)
         {
+            TempData["Error"] = "Register failed, Please try again.";
             return View(model);
         }
 
+        TempData["Success"] = "Registered successfully, Please sign in.";
         return RedirectToAction("Login", "Auth");
     }
 

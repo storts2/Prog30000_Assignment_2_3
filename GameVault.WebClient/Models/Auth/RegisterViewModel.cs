@@ -12,7 +12,8 @@ public class RegisterViewModel
     [EmailAddress]
     public string Email { get; set; }
 
-    [Required]
+    [Required(ErrorMessage = "Password needs, Min 6 characters, A-Z, 0-9, Special Character")]
+    [MinLength(6)]
     public string Password { get; set; }
 
     [Required]
