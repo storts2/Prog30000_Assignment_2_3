@@ -17,15 +17,6 @@
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Auth" asp-action="Login">Login</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Auth" asp-action="Logout">Logout</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Auth" asp-action="Register">Register</a>
-                        </li>
-                        <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Games" asp-action="Index">Video Games</a>
                         </li>
                         <li class="nav-item">
@@ -35,14 +26,25 @@
                             <a class="nav-link text-dark" asp-area="" asp-controller="Reviews" asp-action="Index">Game Reviews</a>
                         </li>
                     </ul>
+                    <ul class="navbar-nav align-items-center">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-controller="Auth" asp-action="Login">Login</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-controller="Auth" asp-action="Register">Register</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-controller="Auth" asp-action="Logout">Logout</a>
+                        </li>
+                        @if (Context.Session.GetString("JWToken") != null)
+                        {
+                            <span class="badge bg-primary">
+                                @Context.Session.GetString("UserEmail") |
+                                @Context.Session.GetString("UserRole")
+                            </span>
+                        }
+                    </ul>
                 </div>
-                @if (Context.Session.GetString("JWToken") != null)
-                {
-                    <span class="badge bg-primary">
-                        @Context.Session.GetString("UserEmail") |
-                        @Context.Session.GetString("UserRole")
-                    </span>
-                }
             </div>
         </nav>
     </header>

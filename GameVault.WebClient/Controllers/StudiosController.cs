@@ -17,7 +17,7 @@ public class StudiosController : Controller
     {
         if (HttpContext.Session.GetString("UserRole") != "Admin" && HttpContext.Session.GetString("UserRole") != "Gamer")
         {
-            TempData["Error"] = "Please log in before navigating to the Game Studios Page";
+            TempData["Error"] = "Please log in before navigating to the game studios page";
             return RedirectToAction("Login", "Auth");
         }
 
@@ -30,7 +30,7 @@ public class StudiosController : Controller
     {
         if (HttpContext.Session.GetString("UserRole") != "Admin" && HttpContext.Session.GetString("UserRole") != "Gamer")
         {
-            TempData["Error"] = "Please log in before navigating to the Game Studios Details page";
+            TempData["Error"] = "Please log in before navigating to the game studios details page";
             return RedirectToAction("Login", "Auth");
         }
 
@@ -43,7 +43,7 @@ public class StudiosController : Controller
     {
         if (HttpContext.Session.GetString("UserRole") != "Admin")
         {
-            TempData["Error"] = "Cannot update studios. Please make sure you are signed in as an Admin.";
+            TempData["Error"] = "Cannot update studios. Please make sure you are signed in as an admin.";
             return RedirectToAction("Index");
         }
 
@@ -63,7 +63,7 @@ public class StudiosController : Controller
     {
         if (HttpContext.Session.GetString("UserRole") != "Admin")
         {
-            TempData["Error"] = "Can not create game studios, please make sure you are signed in as an Admin";
+            TempData["Error"] = "Can not create game studios, please make sure you are signed in as an admin";
             return RedirectToAction("Index");
         }
 
@@ -101,11 +101,11 @@ public class StudiosController : Controller
 
         if (!success)
         {
-            TempData["Error"] = "Could not update Game Studio.";
+            TempData["Error"] = "Could not update game studio.";
             return View("Update", model);
         }
 
-        TempData["Success"] = "Successfully updated Game Studio!";
+        TempData["Success"] = "Successfully updated game studio!";
         return RedirectToAction("Index");
     }
 
@@ -113,7 +113,7 @@ public class StudiosController : Controller
     {
         if (HttpContext.Session.GetString("UserRole") != "Admin")
         {
-            TempData["Error"] = "Could not delete video game, please make sure you are signed in as an Admin";
+            TempData["Error"] = "Could not delete video game, please make sure you are signed in as an admin";
             return RedirectToAction("Index");
         }
 

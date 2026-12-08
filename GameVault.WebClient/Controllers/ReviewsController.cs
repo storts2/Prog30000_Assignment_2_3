@@ -19,7 +19,7 @@ public class ReviewsController : Controller
 
         if (isUnauthorized)
         {
-            TempData["Error"] = "Please log in before navigating to the Games Review page";
+            TempData["Error"] = "Please log in before navigating to the games review page";
             return RedirectToAction("Login", "Auth");
         }
 

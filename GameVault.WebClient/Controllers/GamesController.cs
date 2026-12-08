@@ -22,7 +22,7 @@ public class GamesController : Controller
 
         if (isUnauthorized)
         {
-            TempData["Error"] = "Please log in before navigating to the Video Games Page";
+            TempData["Error"] = "Please log in before navigating to the video games page";
             return RedirectToAction("Login", "Auth");
         }
 
@@ -41,7 +41,7 @@ public class GamesController : Controller
 
         if (isUnauthorized)
         {
-            TempData["Error"] = "Please log in before navigating to the Video Games Page";
+            TempData["Error"] = "Please log in before navigating to the video games page";
             return RedirectToAction("Login", "Auth");
         }
 
@@ -65,7 +65,7 @@ public class GamesController : Controller
     {
         if (HttpContext.Session.GetString("UserRole") != "Admin")
         {
-            TempData["Error"] = "Can not update video games, please make sure you are signed in as an Admin";
+            TempData["Error"] = "Can not update video games, please make sure you are signed in as an admin";
             return RedirectToAction("Index");
         }
 
@@ -111,7 +111,7 @@ public class GamesController : Controller
     {
         if (HttpContext.Session.GetString("UserRole") != "Admin")
         {
-            TempData["Error"] = "Can not create video games, please make sure you are signed in as an Admin";
+            TempData["Error"] = "Can not create video games, please make sure you are signed in as an admin";
             return RedirectToAction("Index");
         }
 
@@ -155,7 +155,7 @@ public class GamesController : Controller
             return RedirectToAction("Index");
         }
 
-        TempData["Error"] = "Could not delete video game, please make sure you are signed in as an Admin";
+        TempData["Error"] = "Could not delete video game, please make sure you are signed in as an admin";
         return RedirectToAction("Index");
     }
 }
