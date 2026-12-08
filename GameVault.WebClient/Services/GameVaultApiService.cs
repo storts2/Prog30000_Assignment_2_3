@@ -1,5 +1,6 @@
 ﻿using GameVault.WebClient.Models.Auth;
 using GameVault.WebClient.Models.Games;
+using GameVault.WebClient.Models.Reviews;
 using GameVault.WebClient.Models.Studios;
 using System.Net;
 using System.Net.Http.Headers;
@@ -195,6 +196,42 @@ public class GameVaultApiService
     {
         HttpClient client = CreateAuthorizedClient();
         var response = await client.DeleteAsync($"api/studios/{id}");
+
+        return response.IsSuccessStatusCode;
+    }
+
+    // Reviews
+    public async Task<List<GameReviewViewModel>> GetGameReviewsById(int id)
+    {
+        HttpClient client = CreateAuthorizedClient();
+
+        var response = await client.GetAsync($"api/reviews/game/{id}");
+
+        string json = await response.Content.ReadAsStringAsync();
+        List<GameReviewViewModel> reviews = JsonSerializer.Deserialize<List<GameReviewViewModel>>(json, _jsonOptions) ?? new List<GameReviewViewModel>();
+
+        return reviews;
+    }
+
+    public async Task<bool> CreateGameReview(CreateReviewViewModel model)
+    {
+        HttpClient client = CreateAuthorizedClient();
+
+        StringContent content = new StringContent(
+            JsonSerializer.Serialize(model),
+            Encoding.UTF8,
+            "application/json"
+        );
+
+        var response = await client.PostAsync($"api/reviews", content);
+
+        return response.IsSuccessStatusCode;
+    }
+
+    public async Task<bool> DeleteReviewById(int id)
+    {
+        HttpClient client = CreateAuthorizedClient();
+        var response = await client.DeleteAsync($"api/reviews/{id}");
 
         return response.IsSuccessStatusCode;
     }

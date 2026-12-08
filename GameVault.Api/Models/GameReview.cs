@@ -22,5 +22,5 @@ public class GameReview
     // EF Core recognizes this as a foreign key automatically
     public int VideoGameId { get; set; }
 
-    public VideoGame VideoGame { get; set; }
+    public VideoGame? VideoGame { get; set; }
 }

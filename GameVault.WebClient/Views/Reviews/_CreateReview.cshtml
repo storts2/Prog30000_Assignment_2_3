@@ -1,0 +1,29 @@
+﻿@model CreateReviewViewModel
+
+<h4 class="mt-4">Submit a Review</h4>
+
+<form asp-action="Create" asp-controller="Reviews" method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <input type="hidden" asp-for="VideoGameId" />
+
+    <div class="mb-3">
+        <label asp-for="ReviewerName" class="form-label"></label>
+        <input asp-for="ReviewerName" class="form-control" />
+        <span asp-validation-for="ReviewerName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Rating" class="form-label"></label>
+        <input asp-for="Rating" type="number" class="form-control" />
+        <span asp-validation-for="Rating" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Comment" class="form-label"></label>
+        <textarea asp-for="Comment" class="form-control"></textarea>
+        <span asp-validation-for="Comment" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success w-100">Submit Review</button>
+</form>

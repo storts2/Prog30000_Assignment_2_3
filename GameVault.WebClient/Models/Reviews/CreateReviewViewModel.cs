@@ -8,8 +8,9 @@ public class CreateReviewViewModel
     [StringLength(80)]
     public string ReviewerName { get; set; }
 
+    [Required]
     [Range(1, 10)]
-    public int Rating { get; set; }
+    public int? Rating { get; set; }
 
     [Required]
     [StringLength(500)]

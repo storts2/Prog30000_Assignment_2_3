@@ -1,0 +1,42 @@
+﻿@model IEnumerable<VideoGameViewModel>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+<table class="table table-striped table-hover">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Genre</th>
+            <th>Release Year</th>
+            <th>Price</th>
+            <th>Studio</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var game in Model)
+        {
+            <tr>
+                <td>@game.Title</td>
+                <td>@game.Genre</td>
+                <td>@game.ReleaseYear</td>
+                <td>@game.Price.ToString("C")</td>
+                <td>@game.GameStudio?.Name</td>
+                <td>
+                    <a asp-action="Details" asp-controller="Reviews" asp-route-id="@game.Id"
+                       class="btn btn-info btn-sm">Reviews</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
