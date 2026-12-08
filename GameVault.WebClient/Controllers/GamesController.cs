@@ -75,10 +75,48 @@ public class GamesController : Controller
         {
             TempData["Error"] = "Could not update video game.";
             model.Studios = await _apiService.GetAllStudios();
-            return View(model);
+            return View("Update", model);
         }
 
         TempData["Success"] = "Successfully updated video game!";
+        return RedirectToAction("Index");
+    }
+
+    public async Task<IActionResult> Create()
+    {
+        if (HttpContext.Session.GetString("UserRole") != "Admin")
+        {
+            TempData["Error"] = "Can not create video games, please make sure you are signed in as an Admin";
+            return RedirectToAction("Index");
+        }
+
+        List<StudioViewModel> studios = await _apiService.GetAllStudios();
+
+        VideoGameFormViewModel videoGameFormModel = new VideoGameFormViewModel();
+
+        videoGameFormModel.Studios = studios;
+
+        return View(videoGameFormModel);
+    }
+
+    public async Task<IActionResult> CreateGame(VideoGameFormViewModel model)
+    {
+        if (!ModelState.IsValid)
+        {
+            model.Studios = await _apiService.GetAllStudios();
+            return View("Create", model);
+        }
+
+        bool success = await _apiService.CreateVideoGame(model);
+
+        if (!success)
+        {
+            TempData["Error"] = "Could not create video game.";
+            model.Studios = await _apiService.GetAllStudios();
+            return View("Create", model);
+        }
+
+        TempData["Success"] = "Successfully created video game!";
         return RedirectToAction("Index");
     }
 

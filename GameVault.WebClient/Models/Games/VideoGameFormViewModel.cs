@@ -15,11 +15,13 @@ public class VideoGameFormViewModel
     [StringLength(50)]
     public string Genre { get; set; }
 
+    [Required]
     [Range(1970, 2026)]
-    public int ReleaseYear { get; set; }
+    public int? ReleaseYear { get; set; }
 
+    [Required]
     [Range(0, 500)]
-    public decimal Price { get; set; }
+    public decimal? Price { get; set; }
 
     [Required]
     public int GameStudioId { get; set; }

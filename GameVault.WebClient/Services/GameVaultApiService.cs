@@ -84,6 +84,36 @@ public class GameVaultApiService
         return videoGame;
     }
 
+    public async Task<bool> UpdateGame(int id, VideoGameFormViewModel model)
+    {
+        HttpClient client = CreateAuthorizedClient();
+
+        StringContent content = new StringContent(
+            JsonSerializer.Serialize(model),
+            Encoding.UTF8,
+            "application/json"
+        );
+
+        var response = await client.PutAsync($"api/games/{id}", content);
+
+        return response.IsSuccessStatusCode;
+    }
+
+    public async Task<bool> CreateVideoGame(VideoGameFormViewModel model)
+    {
+        HttpClient client = CreateAuthorizedClient();
+
+        StringContent content = new StringContent(
+            JsonSerializer.Serialize(model),
+            Encoding.UTF8,
+            "application/json"
+        );
+
+        var response = await client.PostAsync($"api/games", content);
+
+        return response.IsSuccessStatusCode;
+    }
+
     public async Task<bool> DeleteGameById(int id)
     {
         HttpClient client = CreateAuthorizedClient();
@@ -102,20 +132,5 @@ public class GameVaultApiService
         List<StudioViewModel> studios = JsonSerializer.Deserialize<List<StudioViewModel>>(json, _jsonOptions) ?? new List<StudioViewModel>();
 
         return studios;
-    }
-
-    public async Task<bool> UpdateGame(int id, VideoGameFormViewModel model)
-    {
-        HttpClient client = CreateAuthorizedClient();
-
-        StringContent content = new StringContent(
-            JsonSerializer.Serialize(model),
-            Encoding.UTF8,
-            "application/json"
-        );
-
-        var response = await client.PutAsync($"api/games/{id}", content);
-
-        return response.IsSuccessStatusCode;
     }
 }
