@@ -21,5 +21,5 @@ public class GameStudio
     public int FoundedYear { get; set; }
 
     [JsonIgnore]
-    public ICollection<VideoGame> Games { get; set; }
+    public ICollection<VideoGame> Games { get; set; } = new List<VideoGame>();
 }
