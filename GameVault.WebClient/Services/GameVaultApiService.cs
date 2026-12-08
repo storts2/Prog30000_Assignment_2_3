@@ -71,6 +71,17 @@ public class GameVaultApiService
         return (false, items);
     }
 
+    public async Task<VideoGameDetailsViewModel> GetVideoGameDetails(int id)
+    {
+        HttpClient client = CreateAuthorizedClient();
+        var response = await client.GetAsync($"api/games/{id}");
+
+        string json = await response.Content.ReadAsStringAsync();
+        VideoGameDetailsViewModel videoGame = JsonSerializer.Deserialize<VideoGameDetailsViewModel>(json, _jsonOptions) ?? new VideoGameDetailsViewModel();
+
+        return videoGame;
+    }
+
     public async Task<bool> DeleteGameById(int id)
     {
         HttpClient client = CreateAuthorizedClient();

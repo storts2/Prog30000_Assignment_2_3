@@ -1,0 +1,39 @@
+﻿@model VideoGameDetailsViewModel
+
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-dark text-white">
+        <h3>@Model.Title</h3>
+    </div>
+
+    <div class="card-body">
+        <p><strong>Genre:</strong> @Model.Genre</p>
+        <p><strong>Release Year:</strong> @Model.ReleaseYear</p>
+        <p><strong>Price:</strong> @Model.Price.ToString("C")</p>
+        <p><strong>Studio:</strong> @Model.GameStudio?.Name</p>
+    </div>
+</div>
+
+<h4>Reviews</h4>
+
+@if (Model.Reviews != null && Model.Reviews.Any())
+{
+    @foreach (var review in Model.Reviews)
+    {
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5>@review.ReviewerName</h5>
+                <p><strong>Rating:</strong> @review.Rating / 10</p>
+                <p>@review.Comment</p>
+                <small class="text-muted">
+                    @review.CreatedAt.ToString("MMMM dd, yyyy")
+                </small>
+            </div>
+        </div>
+    }
+}
+else
+{
+    <p class="text-muted">No reviews have been submitted for this game yet.</p>
+}
+
+<a asp-action="Index" class="btn btn-secondary">Back to Games</a>

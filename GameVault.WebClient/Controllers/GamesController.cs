@@ -26,6 +26,13 @@ public class GamesController : Controller
         return View(games);
     }
 
+    public async Task<IActionResult> Details(int id)
+    {
+        VideoGameDetailsViewModel videoGame = await _apiService.GetVideoGameDetails(id);
+
+        return View(videoGame);
+    }
+
     public async Task<IActionResult> Delete(int id)
     {
         bool goodStatus = await _apiService.DeleteGameById(id);
