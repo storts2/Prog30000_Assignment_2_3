@@ -53,7 +53,13 @@ public class ReviewsController : Controller
     [HttpPost]
     public ActionResult<GameReview> CreateGameReview(GameReview gameReview)
     {
-        GameReview createdReview = _reviewRepo.CreateGameReview(gameReview);
+        if (!ModelState.IsValid)
+        {
+            return BadRequest(ModelState);
+        }
+
+        GameReview createdReview =
+            _reviewRepo.CreateGameReview(gameReview);
 
         return CreatedAtAction(
             nameof(GetGameReviewById),

@@ -6,7 +6,6 @@ using GameVault.Api.Repos;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Moq;
-using System.Timers;
 using Xunit;
 
 namespace GameVault.Tests;
@@ -101,7 +100,7 @@ public class UnitTest1
 
     // Test 1: Add a video game
     [Fact]
-    public async Task AddAsync_SavesGameToDatabase()
+    public async Task CreateVideoGame_SavesGameToDatabase()
     {
         // Arrange
         var options = NewOptions();
@@ -138,7 +137,7 @@ public class UnitTest1
 
     // Test 2: Retrieve a game with its details
     [Fact]
-    public async Task GetByIdWithDetailsAsync_ReturnsStudioAndReviews()
+    public async Task GetVideoGameById_ReturnsStudioAndReviews()
     {
         // Arrange
         var options = NewOptions();
@@ -175,7 +174,7 @@ public class UnitTest1
 
     // Test 3: Filter games by genre
     [Fact]
-    public async Task GetByGenreAsync_ReturnsOnlyMatchingGames()
+    public async Task GetVideoGamesByGenre_ReturnsOnlyMatchingGames()
     {
         // Arrange
         var options = NewOptions();
@@ -219,7 +218,7 @@ public class UnitTest1
 
     // Test 4: Delete a video game
     [Fact]
-    public async Task DeleteAsync_RemovesExistingGame()
+    public async Task DeleteVideoGame_RemovesExistingGame()
     {
         // Arrange
         var options = NewOptions();
@@ -254,7 +253,7 @@ public class UnitTest1
 
     // Test 5: Add a game studio
     [Fact]
-    public async Task AddAsync_SavesStudioToDatabase()
+    public async Task CreateGameStudio_SavesStudioToDatabase()
     {
         // Arrange
         var options = NewOptions();
@@ -282,7 +281,7 @@ public class UnitTest1
 
     // Test 6: Retrieve a studio with its games
     [Fact]
-    public async Task GetByIdWithDetailsAsync_ReturnsStudioWithGames()
+    public async Task GetStudioById_ReturnsStudioWithGames()
     {
         // Arrange
         var options = NewOptions();
@@ -313,7 +312,7 @@ public class UnitTest1
 
     // Test 7: Delete a game studio
     [Fact]
-    public async Task DeleteAsync_RemovesStudioFromDatabase()
+    public async Task DeleteGameStudio_RemovesStudioFromDatabase()
     {
         // Arrange
         var options = NewOptions();
@@ -347,7 +346,7 @@ public class UnitTest1
 
     // Test 8: Retrieve an existing game - 200 OK
     [Fact]
-    public async Task GetVideoGameById_ExistingGame_Returns200Ok()
+    public void GetVideoGameById_ExistingGame_Returns200Ok()
     {
         // Arrange
         var games = new Mock<IGameRepository>(MockBehavior.Strict);
@@ -392,7 +391,7 @@ public class UnitTest1
 
     // Test 9: Retrieve a missing game - 404 Not Found
     [Fact]
-    public async Task GetVideoGameById_MissingGame_Returns404NotFound()
+    public void GetVideoGameById_MissingGame_Returns404NotFound()
     {
         // Arrange
         var games = new Mock<IGameRepository>(MockBehavior.Strict);
@@ -419,7 +418,7 @@ public class UnitTest1
 
     // Test 10: Create a valid game - 201 Created
     [Fact]
-    public async Task CreateVideoGame_ValidGame_Returns201CreatedAtAction()
+    public void CreateVideoGame_ValidGame_Returns201CreatedAtAction()
     {
         // Arrange
         var games = new Mock<IGameRepository>(MockBehavior.Strict);
@@ -471,7 +470,7 @@ public class UnitTest1
 
     // Test 11: Create game with invalid studio - 400 Bad Request
     [Fact]
-    public async Task CreateVideoGame_MissingStudio_Returns400BadRequest()
+    public void CreateVideoGame_MissingStudio_Returns400BadRequest()
     {
         // Arrange
         var games = new Mock<IGameRepository>(MockBehavior.Strict);
@@ -510,7 +509,7 @@ public class UnitTest1
 
     // Test 12: Delete existing game - 204 No Content
     [Fact]
-    public async Task DeleteVideoGame_ExistingGame_Returns204NoContent()
+    public void DeleteVideoGame_ExistingGame_Returns204NoContent()
     {
         // Arrange
         var games = new Mock<IGameRepository>(MockBehavior.Strict);
@@ -524,7 +523,7 @@ public class UnitTest1
 
         // Act
         var result = controller.DeleteVideoGame(1);
-
+        
         // Assert
         var noContent = Assert.IsType<NoContentResult>(result);
 

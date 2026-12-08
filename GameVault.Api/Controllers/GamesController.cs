@@ -106,20 +106,32 @@ public class GamesController : Controller
             }).ToList()
         };
 
-        return gameDto;
+        return Ok(gameDto);
     }
 
     [Authorize(Roles = "Admin")]
     [HttpPost]
     public ActionResult<VideoGame> CreateVideoGame(VideoGame videoGame)
     {
-        VideoGame createdGame = _gameRepo.CreateVideoGame(videoGame);
+        if (!ModelState.IsValid)
+        {
+            return BadRequest(ModelState);
+        }
+
+        if (_studioRepo.GetStudioById(videoGame.GameStudioId) == null)
+        {
+            return BadRequest(
+                "The selected game studio does not exist.");
+        }
+
+        VideoGame createdGame =
+            _gameRepo.CreateVideoGame(videoGame);
 
         return CreatedAtAction(
-           nameof(GetVideoGameById),
-           new { id = createdGame.Id },
-           createdGame
-       );
+            nameof(GetVideoGameById),
+            new { id = createdGame.Id },
+            createdGame
+        );
     }
 
     [Authorize(Roles = "Admin")]
