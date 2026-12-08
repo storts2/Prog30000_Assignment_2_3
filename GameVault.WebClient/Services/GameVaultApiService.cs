@@ -175,4 +175,27 @@ public class GameVaultApiService
 
         return response.IsSuccessStatusCode;
     }
+
+    public async Task<bool> CreateGameStudio(StudioFormViewModel model)
+    {
+        HttpClient client = CreateAuthorizedClient();
+
+        StringContent content = new StringContent(
+            JsonSerializer.Serialize(model),
+            Encoding.UTF8,
+            "application/json"
+        );
+
+        var response = await client.PostAsync($"api/studios", content);
+
+        return response.IsSuccessStatusCode;
+    }
+
+    public async Task<bool> DeleteStudioById(int id)
+    {
+        HttpClient client = CreateAuthorizedClient();
+        var response = await client.DeleteAsync($"api/studios/{id}");
+
+        return response.IsSuccessStatusCode;
+    }
 }

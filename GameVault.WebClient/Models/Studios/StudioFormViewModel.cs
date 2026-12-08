@@ -14,6 +14,7 @@ public class StudioFormViewModel
     [StringLength(60)]
     public string Country { get; set; }
 
+    [Required]
     [Range(1950, 2026)]
-    public int FoundedYear { get; set; }
+    public int? FoundedYear { get; set; }
 }

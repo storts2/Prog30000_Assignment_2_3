@@ -59,6 +59,36 @@ public class StudiosController : Controller
         return View(studioFormModel);
     }
 
+    public async Task<IActionResult> Create()
+    {
+        if (HttpContext.Session.GetString("UserRole") != "Admin")
+        {
+            TempData["Error"] = "Can not create game studios, please make sure you are signed in as an Admin";
+            return RedirectToAction("Index");
+        }
+
+        return View();
+    }
+
+    public async Task<IActionResult> CreateGameStudio(StudioFormViewModel model)
+    {
+        if (!ModelState.IsValid)
+        {
+            return View("Create", model);
+        }
+
+        bool success = await _apiService.CreateGameStudio(model);
+
+        if (!success)
+        {
+            TempData["Error"] = "Could not create video game.";
+            return View("Create", model);
+        }
+
+        TempData["Success"] = "Successfully created video game!";
+        return RedirectToAction("Index");
+    }
+
     [HttpPost]
     public async Task<IActionResult> Edit(StudioFormViewModel model)
     {
@@ -76,6 +106,25 @@ public class StudiosController : Controller
         }
 
         TempData["Success"] = "Successfully updated Game Studio!";
+        return RedirectToAction("Index");
+    }
+
+    public async Task<IActionResult> Delete(int id)
+    {
+        if (HttpContext.Session.GetString("UserRole") != "Admin")
+        {
+            TempData["Error"] = "Could not delete video game, please make sure you are signed in as an Admin";
+            return RedirectToAction("Index");
+        }
+
+        bool goodStatus = await _apiService.DeleteStudioById(id);
+
+        if (goodStatus)
+        {
+            TempData["Success"] = "Successfully deleted game studio";
+            return RedirectToAction("Index");
+        }
+
         return RedirectToAction("Index");
     }
 }

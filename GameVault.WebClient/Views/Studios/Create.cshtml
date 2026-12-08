@@ -1,0 +1,28 @@
+﻿@model StudioFormViewModel
+
+<h2>Create Game Studio</h2>
+
+<form asp-action="CreateGameStudio" method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Country" class="form-label"></label>
+        <input asp-for="Country" class="form-control" />
+        <span asp-validation-for="Country" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="FoundedYear" class="form-label"></label>
+        <input asp-for="FoundedYear" type="number" class="form-control" />
+        <span asp-validation-for="FoundedYear" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">Create Studio</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
