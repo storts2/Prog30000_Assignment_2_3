@@ -551,6 +551,9 @@ public class UnitTest1
         var input = SampleReview(0);
         var saved = SampleReview(7);
 
+        games.Setup(g => g.GetVideoGameById(input.VideoGameId))
+            .Returns(SampleGame(input.VideoGameId));
+
         reviews.Setup(r => r.CreateGameReview(input))
             .Returns(saved);
 
