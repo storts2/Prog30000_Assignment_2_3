@@ -175,7 +175,7 @@ public class GamesController : Controller
     [ProducesResponseType(404)]
     public ActionResult<VideoGame> UpdateVideoGame(int id, VideoGame videoGame)
     {
-        if (ModelState.IsValid)
+        if (!ModelState.IsValid)
         {
             return BadRequest(ModelState);
         }
@@ -191,7 +191,7 @@ public class GamesController : Controller
         {
             return BadRequest("The selected game studio does not exist.");
         }
-        return _gameRepo.UpdateVideoGame(id, videoGame) == null ? NotFound() : Ok();
+        return _gameRepo.UpdateVideoGame(id, videoGame) == null ? NotFound() : NoContent();
     }
 
     /// <summary>Delete video game.</summary>

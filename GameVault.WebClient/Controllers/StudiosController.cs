@@ -70,6 +70,7 @@ public class StudiosController : Controller
         return View();
     }
 
+    [HttpPost]
     public async Task<IActionResult> CreateGameStudio(StudioFormViewModel model)
     {
         if (!ModelState.IsValid)

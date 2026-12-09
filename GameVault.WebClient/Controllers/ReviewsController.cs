@@ -40,10 +40,14 @@ public class ReviewsController : Controller
     {
         if (!ModelState.IsValid)
         {
-            TempData["Error"] = "Did not create the game review.";
-            List<GameReviewViewModel> r = await _apiService.GetGameReviewsById(model.VideoGameId);
-            ViewBag.VideoGameId = model.VideoGameId;
-            return View("Details", r);
+            TempData["Error"] = "Please enter valid review information.";
+
+            var game = await _apiService
+                .GetVideoGameDetails(model.VideoGameId);
+
+            ViewData["ReviewForm"] = model;
+
+            return View("~/Views/Games/Details.cshtml", game);
         }
 
         bool success = await _apiService.CreateGameReview(model);
@@ -51,28 +55,43 @@ public class ReviewsController : Controller
         if (!success)
         {
             TempData["Error"] = "Could not create game review.";
-            List<GameReviewViewModel> r = await _apiService.GetGameReviewsById(model.VideoGameId);
-            ViewBag.VideoGameId = model.VideoGameId;
-            return View("Details", r);
+
+            var game = await _apiService
+                .GetVideoGameDetails(model.VideoGameId);
+
+            ViewData["ReviewForm"] = model;
+
+            return View("~/Views/Games/Details.cshtml", game);
         }
 
         TempData["Success"] = "Successfully created game review!";
-        return RedirectToAction("Details", new { id = model.VideoGameId });
+
+        return RedirectToAction(
+            "Details",
+            "Games",
+            new { id = model.VideoGameId });
     }
 
+
+
+    [HttpPost]
     public async Task<IActionResult> Delete(int id, int videoGameId)
     {
         bool goodStatus = await _apiService.DeleteReviewById(id);
 
         if (goodStatus)
         {
-            TempData["Success"] = "Successfully deleted game review";
+            TempData["Success"] = "Successfully deleted game review.";
         }
         else
         {
-            TempData["Error"] = "Could not delete game review, sign in as an admin";
+            TempData["Error"] = "Could not delete game review.";
         }
 
-        return RedirectToAction("Details", new { id = videoGameId });
+        return RedirectToAction(
+            "Details",
+            "Games",
+            new { id = videoGameId });
     }
+
 }

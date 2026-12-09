@@ -124,6 +124,7 @@ public class GamesController : Controller
         return View(videoGameFormModel);
     }
 
+    [HttpPost]
     public async Task<IActionResult> CreateGame(VideoGameFormViewModel model)
     {
         if (!ModelState.IsValid)
@@ -145,6 +146,7 @@ public class GamesController : Controller
         return RedirectToAction("Index");
     }
 
+    [HttpPost]
     public async Task<IActionResult> Delete(int id)
     {
         bool goodStatus = await _apiService.DeleteGameById(id);

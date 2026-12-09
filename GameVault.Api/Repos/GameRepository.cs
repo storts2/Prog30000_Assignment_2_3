@@ -46,12 +46,22 @@ public class GameRepository : IGameRepository
 
     public VideoGame UpdateVideoGame(int id, VideoGame videoGame)
     {
-        videoGame.Id = id;
+        var existingGame = _context.VideoGames.FirstOrDefault(g => g.Id == id);
 
-        _context.VideoGames.Update(videoGame);
+        if (existingGame == null)
+        {
+            return null;
+        }
+
+        existingGame.Title = videoGame.Title;
+        existingGame.Genre = videoGame.Genre;
+        existingGame.ReleaseYear = videoGame.ReleaseYear;
+        existingGame.Price = videoGame.Price;
+        existingGame.GameStudioId = videoGame.GameStudioId;
+
         _context.SaveChanges();
 
-        return videoGame;
+        return existingGame;
     }
 
     public bool DeleteVideoGame(int id)

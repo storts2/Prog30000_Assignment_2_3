@@ -105,7 +105,7 @@ public class StudiosController : Controller
         if (!ModelState.IsValid) return BadRequest(ModelState);
         if (id <= 0 || (gameStudio.Id != 0 && gameStudio.Id != id)) return BadRequest("Invalid or mismatched ID.");
         if (_studioRepo.GetStudioById(id) == null) return NotFound();
-        return _studioRepo.UpdateGameStudio(id, gameStudio) == null ? NotFound() : Ok();
+        return _studioRepo.UpdateGameStudio(id, gameStudio) == null ? NotFound() : NoContent();
     }
 
     /// <summary>Delete game studio.</summary>

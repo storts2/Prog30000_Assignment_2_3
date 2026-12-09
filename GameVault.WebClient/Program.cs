@@ -1,4 +1,5 @@
 using GameVault.WebClient.Services;
+using Microsoft.AspNetCore.Mvc;
 
 namespace GameVault.WebClient;
 
@@ -9,7 +10,13 @@ public class Program
         var builder = WebApplication.CreateBuilder(args);
 
         // Add services to the container.
-        builder.Services.AddControllersWithViews();
+        builder.Services.AddControllersWithViews(options =>
+        {
+            options.Filters.Add<ApiExceptionFilter>();
+
+            options.Filters.Add(
+                new AutoValidateAntiforgeryTokenAttribute());
+        });
 
         builder.Services.AddHttpContextAccessor();
         builder.Services.AddDistributedMemoryCache();

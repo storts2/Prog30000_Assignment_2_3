@@ -36,12 +36,20 @@ public class StudioRepository : IStudioRepository
 
     public GameStudio UpdateGameStudio(int id, GameStudio gameStudio)
     {
-        gameStudio.Id = id;
+        var existingStudio = _context.GameStudios.FirstOrDefault(s => s.Id == id);
 
-        _context.GameStudios.Update(gameStudio);
+        if (existingStudio == null)
+        {
+            return null;
+        }
+
+        existingStudio.Name = gameStudio.Name;
+        existingStudio.Country = gameStudio.Country;
+        existingStudio.FoundedYear = gameStudio.FoundedYear;
+
         _context.SaveChanges();
 
-        return gameStudio;
+        return existingStudio;
     }
 
     public bool DeleteGameStudio(int id)
