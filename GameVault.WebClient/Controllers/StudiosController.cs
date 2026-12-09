@@ -85,7 +85,7 @@ public class StudiosController : Controller
             return View("Create", model);
         }
 
-        TempData["Success"] = "Successfully created video game!";
+        TempData["Success"] = "Successfully created game studio!";
         return RedirectToAction("Index");
     }
 
