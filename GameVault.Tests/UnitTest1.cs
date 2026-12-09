@@ -545,6 +545,8 @@ public class UnitTest1
         // Arrange
         var reviews =
             new Mock<IReviewRepository>(MockBehavior.Strict);
+        var games = new Mock<IGameRepository>(MockBehavior.Strict);
+
 
         var input = SampleReview(0);
         var saved = SampleReview(7);
@@ -552,7 +554,7 @@ public class UnitTest1
         reviews.Setup(r => r.CreateGameReview(input))
             .Returns(saved);
 
-        var controller = new ReviewsController(reviews.Object);
+        var controller = new ReviewsController(reviews.Object, games.Object);
 
         // Act
         var result = controller.CreateGameReview(input);
@@ -589,8 +591,9 @@ public class UnitTest1
         // Arrange
         var reviews =
             new Mock<IReviewRepository>(MockBehavior.Strict);
+        var games = new Mock<IGameRepository>(MockBehavior.Strict);
 
-        var controller = new ReviewsController(reviews.Object);
+        var controller = new ReviewsController(reviews.Object, games.Object);
 
         var input = SampleReview(0);
         input.Rating = 15;
@@ -626,11 +629,12 @@ public class UnitTest1
         // Arrange
         var reviews =
             new Mock<IReviewRepository>(MockBehavior.Strict);
+        var games = new Mock<IGameRepository>(MockBehavior.Strict);
 
         reviews.Setup(r => r.DeleteGameReviewById(1))
             .Returns(true);
 
-        var controller = new ReviewsController(reviews.Object);
+        var controller = new ReviewsController(reviews.Object, games.Object);
 
         // Act
         var result = controller.DeleteGameReviewById(1);
@@ -652,11 +656,12 @@ public class UnitTest1
         // Arrange
         var reviews =
             new Mock<IReviewRepository>(MockBehavior.Strict);
+        var games = new Mock<IGameRepository>(MockBehavior.Strict);
 
         reviews.Setup(r => r.DeleteGameReviewById(999))
             .Returns(false);
 
-        var controller = new ReviewsController(reviews.Object);
+        var controller = new ReviewsController(reviews.Object, games.Object);
 
         // Act
         var result = controller.DeleteGameReviewById(999);
