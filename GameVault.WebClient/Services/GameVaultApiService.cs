@@ -21,13 +21,13 @@ public class GameVaultApiService
         _httpContextAccessor = httpContextAccessor;
     }
 
-    private HttpClient CreateAuthorizedClient()
+    private HttpClient CreateAuthorizedClient(bool authorized = true)
     {
         var client = _httpClientFactory.CreateClient("GameVaultApi");
 
         var token = _httpContextAccessor.HttpContext?.Session.GetString("JWToken");
 
-        if (token != null)
+        if (authorized && !string.IsNullOrWhiteSpace(token))
         {
             client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
         }
