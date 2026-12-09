@@ -27,6 +27,12 @@
                 <small class="text-muted">
                     @review.CreatedAt.ToString("MMMM dd, yyyy")
                 </small>
+                @if (Context.Session.GetString("UserRole") == "Admin")
+                {
+                    <form asp-controller="Reviews" asp-action="Delete" asp-route-id="@review.Id" asp-route-videoGameId="@Model.Id" method="post" class="mt-2" onsubmit="return confirm('Delete this review?');">
+                        <button type="submit" class="btn btn-outline-danger btn-sm">Delete review</button>
+                    </form>
+                }
             </div>
         </div>
     }
@@ -34,6 +40,14 @@
 else
 {
     <p class="text-muted">No reviews have been submitted for this game yet.</p>
+}
+
+@if (Context.Session.GetString("UserRole") is "Gamer" or "Admin")
+{
+    var reviewForm = ViewData["ReviewForm"] as CreateReviewViewModel ?? new CreateReviewViewModel { VideoGameId = Model.Id };
+    <div class="card card-body mb-3">
+        <partial name="~/Views/Reviews/_CreateReview.cshtml" model="reviewForm" />
+    </div>
 }
 
 <a asp-action="Index" class="btn btn-secondary w-100">Back to Games</a>
