@@ -21,8 +21,13 @@ public class GamesController : Controller
         _studioRepo = studioRepo;
     }
 
+    /// <summary>Get all video games.</summary>
+    /// <response code="200">Successful request</response>
+    /// <response code="401">Authentication required or invalid credentials.</response>
     [Authorize]
     [HttpGet]
+    [ProducesResponseType(200)]
+    [ProducesResponseType(401)]
     public IEnumerable<VideoGameDto> GetAllVideoGames()
     {
         IEnumerable<VideoGame> allGames = _gameRepo.GetAllVideoGames();
@@ -46,8 +51,13 @@ public class GamesController : Controller
         return gameDtos;
     }
 
+    /// <summary>Get all video games.</summary>
+    /// <response code="200">Successful request</response>
+    /// <response code="401">Authentication required or invalid credentials.</response>
     [Authorize]
     [HttpGet("genre/{genre}")]
+    [ProducesResponseType(200)]
+    [ProducesResponseType(401)]
     public IEnumerable<VideoGameDto> GetVideoGamesByGenre(string genre)
     {
         IEnumerable<VideoGame> games = _gameRepo.GetVideoGamesByGenre(genre);
@@ -71,8 +81,15 @@ public class GamesController : Controller
         return gameDtos;
     }
 
+    /// <summary>Get video game by id.</summary>
+    /// <response code="200">Successful request.</response>
+    /// <response code="401">Authentication required or invalid credentials.</response>
+    /// <response code="404">Resource not found.</response>
     [Authorize]
     [HttpGet("{id}")]
+    [ProducesResponseType(200)]
+    [ProducesResponseType(401)]
+    [ProducesResponseType(404)]
     public ActionResult<VideoGameDetailsDto> GetVideoGameById(int id)
     {
         VideoGame videoGame = _gameRepo.GetVideoGameById(id);
@@ -109,8 +126,17 @@ public class GamesController : Controller
         return Ok(gameDto);
     }
 
+    /// <summary>Create video game.</summary>
+    /// <response code="201">Resource created.</response>
+    /// <response code="400">Invalid request.</response>
+    /// <response code="401">Authentication required or invalid credentials.</response>
+    /// <response code="403">Insufficient permissions.</response>
     [Authorize(Roles = "Admin")]
     [HttpPost]
+    [ProducesResponseType(201)]
+    [ProducesResponseType(400)]
+    [ProducesResponseType(401)]
+    [ProducesResponseType(403)]
     public ActionResult<VideoGame> CreateVideoGame(VideoGame videoGame)
     {
         if (!ModelState.IsValid)
@@ -134,15 +160,35 @@ public class GamesController : Controller
         );
     }
 
+    /// <summary>Update video game.</summary>
+    /// <response code="204">Operation completed.</response>
+    /// <response code="400">Invalid Request.</response>
+    /// <response code="401">Authentication required or invalid credentials.</response>
+    /// <response code="403">Insufficient permissions.</response>
+    /// <response code="404">Resource not found.</response>
     [Authorize(Roles = "Admin")]
     [HttpPut("{id}")]
+    [ProducesResponseType(204)]
+    [ProducesResponseType(400)]
+    [ProducesResponseType(401)]
+    [ProducesResponseType(403)]
+    [ProducesResponseType(404)]
     public ActionResult<VideoGame> UpdateVideoGame(int id, VideoGame videoGame)
     {
         return Ok(_gameRepo.UpdateVideoGame(id, videoGame));
     }
 
+    /// <summary>Delete video game.</summary>
+    /// <response code="204">Operation completed.</response>
+    /// <response code="401">Authentication required or invalid credentials.</response>
+    /// <response code="403">Insufficient permissions.</response>
+    /// <response code="404">Resource not found.</response>
     [Authorize(Roles = "Admin")]
     [HttpDelete("{id}")]
+    [ProducesResponseType(204)]
+    [ProducesResponseType(401)]
+    [ProducesResponseType(403)]
+    [ProducesResponseType(404)]
     public ActionResult DeleteVideoGame(int id)
     {
         bool status = _gameRepo.DeleteVideoGame(id);
