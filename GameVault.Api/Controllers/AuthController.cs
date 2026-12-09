@@ -1,5 +1,4 @@
-﻿using Castle.Core.Configuration;
-using GameVault.Api.Models;
+﻿using GameVault.Api.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -95,7 +94,7 @@ public class AuthController : Controller
     [ProducesResponseType(200)]
     [ProducesResponseType(400)]
     [ProducesResponseType(401)]
-    public async Task<IActionResult> Login([FromBody] LoginDto model)d
+    public async Task<IActionResult> Login([FromBody] LoginDto model)
     {
         AppUser? user = await _userManager.FindByEmailAsync(model.Email);
 
